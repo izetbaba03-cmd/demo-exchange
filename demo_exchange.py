@@ -105,7 +105,7 @@ def process(acc, symbol, price):
 
 
 st.set_page_config(page_title="سوق التجربة", page_icon="📊", layout="wide")
-st.markdown("<style>.stApp{direction:rtl}[data-testid=stPlotlyChart]{direction:ltr}</style>", unsafe_allow_html=True)
+st.markdown("<style>[data-testid=stMain]{direction:rtl}[data-testid=stPlotlyChart]{direction:ltr}</style>", unsafe_allow_html=True)
 if "acc" not in st.session_state:
     st.session_state.acc = fresh()  # حساب مستقل لكل زائر، يبدأ من جديد عند تحديث الصفحة
 acc = st.session_state.acc
@@ -189,6 +189,6 @@ def market():
 
 market()
 
-if st.sidebar.button("تصفير الحساب التجريبي"):
+if st.button("تصفير الحساب التجريبي"):
     st.session_state.acc = fresh()
     st.rerun()
